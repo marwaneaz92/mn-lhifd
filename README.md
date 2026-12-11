@@ -16,3 +16,17 @@ Needs Node 20+, Android Studio.
 Note: photos live in the WebView's IndexedDB; uninstalling the app erases them. Use Settings ⚙ → Backup (ZIP) regularly.
 ## Backup format
 `manifest.json` (format, version, folders, photos metadata) + `photos/<id>/orig.<ext>` / `edited.jpg`, stored (uncompressed) ZIP.
+
+
+## 3. Build an Android APK with GitHub Actions
+
+The repository includes `.github/workflows/android-build.yml`.
+After pushing the project to the `main` branch:
+
+1. Open the repository's **Actions** tab.
+2. Select **Build My Collections Android APK**.
+3. Wait for the `build-apk` job to finish successfully.
+4. Open the completed workflow run and find **Artifacts**.
+5. Download `My-Collections-debug`, unzip it, and install `app-debug.apk` on your Android phone.
+
+The workflow creates the Android project with Capacitor on the GitHub runner, syncs the local `www/` files, and builds a debug APK. The APK build must complete successfully before an APK is available. This is a debug APK for testing, not a signed Play Store release.
