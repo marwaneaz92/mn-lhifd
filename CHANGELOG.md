@@ -1,20 +1,15 @@
 # Changelog
 
-## 1.1.0
-- Safe-area spacing for camera cutouts and status bar.
-- Folder name and optional description display without decorative folder icon.
-- Folder creation form includes optional description.
-- Small/medium/large photo grid preference saved on device.
-- Large photo viewer supports swipe navigation and previous/next buttons.
-- Back navigation for nested folders and open dialogs.
-- Existing IndexedDB database name/version and Capacitor App ID preserved.
-
-Back up your collection before updating. Device testing is still required.
-
+## 1.3.0 – 2026-12-12
+- Added IndexedDB version 2 migration that creates a `documents` store without deleting existing folders or photos.
+- Added PDF import, preview, rename/edit metadata, folder movement, delete, global search, and ZIP backup/restore support.
+- Rebuilt the full-screen photo viewer with delete, favorite, previous/next controls, vertical details panel, pinch-to-zoom, drag-to-pan, and double-tap zoom.
+- Improved photo editor crop positioning and text placement controls while retaining original/edited/both saving choices.
+- Added book logo to the application header and improved Android touch styling.
+- Updated service-worker cache version.
 
 ## 1.2.0
-- Home screen shows only the three most recently added photos.
-- Long photo names are truncated within their thumbnail cards.
-- Photo viewer is now an immersive, image-only full-screen view with swipe navigation.
-- Replaced app icon with an open photo-book logo.
-- Preserved existing folder navigation and Android/browser back handling.
+- Photo name labels, grid sizing and immersive viewer groundwork.
+
+## 1.1.0
+- Existing collections, editor, themes, search and ZIP backup/restore.

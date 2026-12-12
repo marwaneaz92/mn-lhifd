@@ -1,18 +1,26 @@
-# My Collections
-Static PWA, no bundler, relative paths → works at https://marwaneaz92.github.io/My-Collections-/
-## 1. GitHub Pages
-1. Upload ALL contents (including the hidden `.github` folder) to `main` of github.com/marwaneaz92/My-Collections- (use Git or GitHub Desktop; browser drag-and-drop may skip hidden folders).
-2. Settings → Pages → Source: **GitHub Actions**. Wait for the "Deploy to GitHub Pages" run to turn green.
-3. On Android Chrome open the URL once online → menu ⋮ → **Install app / Add to Home screen**. It then works offline.
-## 2. Android APK (Capacitor)
-Needs Node 20+, Android Studio.
-1. `npm install`
-2. `npm run build`
-3. `npx cap add android`
-4. In `android/app/src/main/AndroidManifest.xml` add inside `<manifest>`: `<uses-permission android:name="android.permission.CAMERA"/>`
-5. `npx cap sync android`
-6. `npx cap open android`
-7. Android Studio: wait for Gradle sync → **Build > Build Bundle(s)/APK(s) > Build APK(s)** (debug APK; "locate" link opens the folder). Release: **Build > Generate Signed Bundle / APK**.
-Note: photos live in the WebView's IndexedDB; uninstalling the app erases them. Use Settings ⚙ → Backup (ZIP) regularly.
+# My Collections 1.3.0
+
+Android-first personal photo and PDF organizer. The app uses relative asset paths and is prepared for GitHub Pages at:
+
+https://marwaneaz92.github.io/My-Collections-/
+
+## Deploy to GitHub Pages
+1. Upload the complete ZIP contents to the repository root on the `main` branch. Include the hidden `.github` folder.
+2. In repository Settings → Pages, choose **GitHub Actions** as the source.
+3. Wait for the Pages workflow to finish, then open the URL above on Android Chrome.
+4. Use Chrome menu → Install app / Add to Home screen.
+
+## Android APK (Capacitor)
+Requires Node.js and Android Studio. Run `npm install`, `npm run build`, `npx cap add android` (only if Android platform is not already present), `npx cap sync android`, then `npx cap open android`. In Android Studio use Build → Build Bundle(s) / APK(s) → Build APK(s).
+
+## Data safety
+The IndexedDB database name remains `mycollections`. Version 2 adds a `documents` object store and retains the existing `folders` and `photos` stores. Existing photos and folders are not intentionally cleared by this upgrade. Back up regularly using Settings → Backup (ZIP). Browser/app data may still be erased by clearing site data or uninstalling the Android app.
+
+## New in 1.3.0
+- Full-screen photo viewer with X delete, favorite, previous/next, swipe-up details, pinch zoom, drag and double-tap zoom.
+- PDF files can be added inside folders, previewed, renamed, edited, moved, searched and included in backups.
+- Photo editor adds crop positioning and text vertical positioning.
+- Book-style application logo in the header.
+
 ## Backup format
-`manifest.json` (format, version, folders, photos metadata) + `photos/<id>/orig.<ext>` / `edited.jpg`, stored (uncompressed) ZIP.
+ZIP contains `manifest.json`, image blobs under `photos/`, and PDF blobs under `documents/`. Restore merges records and skips duplicate IDs.
